@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-void text-ink font-body antialiased;
+  background-image: radial-gradient(circle at 20% 0%, rgba(52, 226, 180, 0.07), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.05), transparent 35%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #34e2b4;
+  color: #0a0e14;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: #232e42;
+  border-radius: 8px;
+}
+
+.grid-overlay {
+  background-image: linear-gradient(rgba(52, 226, 180, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 226, 180, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card {
+  @apply bg-panel border border-line rounded-2xl;
+}
+
+.btn-primary {
+  @apply bg-mint text-void font-display font-semibold rounded-xl px-6 py-3 transition-transform hover:scale-[1.03] active:scale-[0.98] shadow-glow;
+}
+
+.btn-ghost {
+  @apply border border-line text-ink font-display font-medium rounded-xl px-6 py-3 transition-colors hover:border-mint hover:text-mint;
+}
+
+.input-field {
+  @apply w-full bg-panel2 border border-line rounded-xl px-4 py-3 text-ink placeholder-muted focus:outline-none focus:border-mint transition-colors;
+}
+
+:focus-visible {
+  outline: 2px solid #34e2b4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
